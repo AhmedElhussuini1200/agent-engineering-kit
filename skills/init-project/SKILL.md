@@ -34,7 +34,7 @@ The order matters. Each document is built on the one approved before it.
    - Every PRD is `Draft`. Record unresolved product policies as open questions; never invent them (ENG-06).
    - **Gate:** stop until the user has approved the PRDs for the milestone (DOC-04).
 5. **Propose the TDRs.**
-   - For each material choice (for example stack, architecture style, data storage, hosting), create a `Proposed` TDR from `.asek/templates/tdr.md`: `docs/tdrs/TDR-001-short-title.md`, with options, trade-offs and a recommendation. Link each one to the PRDs it serves.
+   - For each material choice (for example stack, architecture style, data storage), create a `Proposed` TDR from `.asek/templates/tdr.md`: `docs/tdrs/TDR-001-short-title.md`, with options, trade-offs and a recommendation. Link each one to the PRDs it serves.
    - Create `docs/tdrs/README.md`.
    - Base the options on the approved PRDs, not on habit or on examples from other projects (ENG-17).
    - Defer detailed choices to the tasks that need them.
@@ -50,7 +50,7 @@ The order matters. Each document is built on the one approved before it.
 9. **Review gate.** Present the complete set of documents for human review. Apply the requested changes.
 10. **Plan the work.**
     - Break the milestone into focused tasks, ordered by real dependencies.
-    - The first task is normally a minimal runnable foundation: project skeleton, run instructions, initial checks and CI where appropriate.
+    - The first task is normally a minimal runnable foundation: project skeleton, run instructions and initial checks that run locally. CI/CD, deployment and hosting are set up by the developer (SAF-19).
     - Create each task with `plan-task` as `docs/engineering/tasks/T001/task.md` and onwards, with an optional `plan.md` when they're planned in advance. Add each task to `docs/engineering/tasks/README.md`, along with the PRDs and TDRs it implements and the tasks it depends on.
 
 ## Outputs

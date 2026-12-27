@@ -20,4 +20,5 @@ These instructions are for agents changing **this kit repository**. They don't a
 - **Paths used inside projects** are written as `.asek/...` (kit files) and as the docs paths from DOC-01.
 - **Check before finishing.** Every referenced rule ID and `.asek/` path must exist.
 - **Record each change** in `CHANGELOG.md`.
+- **Git is human-controlled here too.** Follow SAF-15 to SAF-18 in `rules/safety.md`: inspect only, ask before creating or switching a branch, and leave staging, commits, pushes and pull requests to the owner. Keep the kit's scope to development work; CI/CD, deployment, releases and infrastructure stay out of it (SAF-19).
 - **Keep it lightweight.** Don't add a CLI, server, database, automation or new components without the owner's approval.

@@ -6,7 +6,7 @@ These rules apply to every task in every project, new or existing. They don't de
 
 ## 1. Roles and sources of truth
 
-- **ENG-01 Roles.** People own objectives, business rules, consequential technical decisions, approvals and final acceptance. Agents investigate, propose, implement within the approved scope and report evidence.
+- **ENG-01 Roles.** People own objectives, business rules, consequential technical decisions, approvals, final acceptance, every Git and delivery step (SAF-17), and CI/CD, deployment, releases and infrastructure (SAF-19). Agents investigate, propose, implement within the approved scope, report evidence and hand off for human review (SAF-18).
 - **ENG-02 Authority order.** When sources disagree, the higher one wins:
   1. Safety rules (`safety.md`). These are never overridden.
   2. Approved requirements and accepted decisions in the project docs.
@@ -32,7 +32,7 @@ These rules apply to every task in every project, new or existing. They don't de
 
 ## 3. Workflow
 
-- **ENG-10 Lifecycle.** Request → read context → plan, or groom an existing plan → resolve blocking questions → confirm readiness → implement → verify and review → finalize.
+- **ENG-10 Lifecycle.** Request → read context → plan, or groom an existing plan → resolve blocking questions → confirm readiness → implement → verify and review → finalize → hand off for human review (SAF-18). Git delivery that follows is done by the developer (SAF-17).
   - Scale each step to the task. For a trivial change (one file, no behavior change), a short plan in your reply is enough.
   - Each responsibility can be requested on its own: grooming, debugging, code review, verification or finalization. When it is, do only that responsibility.
 - **ENG-11 Understand first.** Read the relevant code, tests and docs before editing. Search for an existing implementation before writing a new one.

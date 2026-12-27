@@ -37,7 +37,10 @@ IDs never change and are never reused. Refer to documents by ID: `P001`, `P001/A
 Full rules are in `.asek/rules/`: `engineering.md`, `safety.md`, `verification.md` and `documentation.md`. Each file begins with a "Read when" line; open it when that applies to your task. Always apply these:
 
 - Safety rules can't be overridden. Never expose secrets, fake evidence or bypass required checks (SAF-01–04).
-- Destructive, Git, delivery and production actions need explicit approval for each action (SAF-05, SAF-06).
+- Destructive and production actions need explicit approval for each action (SAF-05, SAF-06).
+- Git is read-only for agents: `git status`, `git diff`, `git log` and similar (SAF-15). Creating or switching a branch needs approval (SAF-16). Never stage, commit, push, merge, rebase, open or approve pull requests, publish releases or deploy. The developer does these by hand (SAF-17).
+- CI/CD, deployment, releases, package publishing and infrastructure are outside the kit. Never create, change or run them; existing automation is only documented (SAF-19).
+- Your work ends by presenting the changes and evidence for human review (SAF-18).
 - Approved requirements and accepted decisions change only with explicit approval. Report conflicts before acting (ENG-07, ENG-08).
 - Understand before changing. Do only what was asked (ENG-11, ENG-15).
 - Label what you write as fact (with its source), assumption or open question. Never invent business rules (ENG-06, DOC-06).
@@ -46,15 +49,19 @@ Full rules are in `.asek/rules/`: `engineering.md`, `safety.md`, `verification.m
 
 ### Workflow and skills
 
-Request → read context → plan or groom → resolve questions → confirm readiness → implement → verify and review → finalize (ENG-10). When a task matches a skill, open its `SKILL.md`.
+Request → read context → plan or groom → resolve questions → confirm readiness → implement → verify and review → finalize → hand off for human review (ENG-10, SAF-18). When a task matches a skill, open its `SKILL.md`. Each skill can run on its own.
 
 | Skill | Use when |
 |---|---|
 | `.asek/skills/init-project/SKILL.md` | Starting a new project |
 | `.asek/skills/audit-project/SKILL.md` | Understanding and documenting an existing project |
-| `.asek/skills/plan-task/SKILL.md` | Planning, grooming or investigating a bug |
+| `.asek/skills/plan-task/SKILL.md` | Planning a new task |
+| `.asek/skills/groom-task/SKILL.md` | Re-checking an existing task before or during work |
 | `.asek/skills/implement-task/SKILL.md` | Implementing a ready plan |
-| `.asek/skills/verify-task/SKILL.md` | Verifying, reviewing or finalizing |
+| `.asek/skills/debug-task/SKILL.md` | Investigating a defect whose cause is unknown |
+| `.asek/skills/verify-task/SKILL.md` | Verifying a change with evidence |
+| `.asek/skills/code-review-task/SKILL.md` | Reviewing a change, written by an agent or a developer |
+| `.asek/skills/finalize-task/SKILL.md` | Closing a task and handing it off for human review |
 
 ### Plan approval triggers
 

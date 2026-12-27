@@ -70,8 +70,8 @@ Last checked against code: {{date or commit}}
 
 - **Runtime topology:** {{processes, workers, scheduled jobs, how they run}}
 - **Configuration:** {{where config comes from. Variable names only.}}
-- **Deployment:** {{how releases reach environments, including migrations}}
-<!-- Optional. -->
+- **Deployment:** {{how releases reach environments, including migrations, as observed or as the team describes it}}
+<!-- Optional. Document only what exists (DOC-06). Agents never create or change CI/CD, deployment or infrastructure (SAF-19). -->
 
 ## 8. Open questions
 
