@@ -8,7 +8,7 @@ description: Understands and documents an existing project without changing it. 
 ## When to use
 
 - When adopting an existing repository, or when refreshing the docs of an area that has drifted from the code.
-- Not for building features or fixing bugs. Use `plan-task` once the audit is complete.
+- Not for building features or fixing bugs. Once the audit is complete, use `plan-task`, or `debug-task` for a defect.
 
 ## Inputs and context
 
@@ -26,6 +26,7 @@ These apply for the whole audit:
   - Use read-only commands for investigation (SAF-08).
   - Run tests only under SAF-09, after confirming the test environment is isolated; otherwise ask first. The technology profile says how to check this.
   - Running the application, or any other command with side effects, needs approval.
+- **Automation:** CI/CD, deployment and infrastructure files are read and recorded as observed facts (DOC-06). Never change, run or propose changes to them (SAF-19).
 - **Secrets:** if you find secrets, don't copy them. Report where they are (SAF-01, SAF-14).
 
 ## Steps
@@ -57,8 +58,9 @@ These apply for the whole audit:
 9. **Propose the instruction files.**
    - If `AGENTS.md` or `CLAUDE.md` exist, propose the kit block from `.asek/templates/entrypoints/` as an addition.
    - If they don't exist, propose the full files.
+   - If existing instruction files or docs let agents stage, commit, push, merge, open pull requests, release or deploy, report this as a conflict with SAF-17 and SAF-19, and propose a change that removes it. If automation does, report it as a finding for the developer.
    - Create or change them only after approval.
-10. **Check your footprint.** Confirm that only new files in the docs paths were created, for example with `git status`, and report the result.
+10. **Check your footprint.** Confirm that only new files in the docs paths were created, for example with `git status` (SAF-15), and report the result. Leave staging and committing to the developer (SAF-17).
 
 ## Outputs
 

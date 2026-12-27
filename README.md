@@ -4,11 +4,16 @@ A lightweight, reusable set of **rules, skills, templates and technology profile
 
 The kit is plain Markdown. It guides agents; it doesn't enforce anything. Use your Git provider's protections (required reviews, required CI checks, protected branches) for enforcement.
 
+Git stays under human control. Agents may only inspect it (status, diff, log), and they ask before creating or switching a branch. The developer does all staging, commits, pushes, merges, rebases, pull requests, releases and deployments by hand. The agent's work ends when it presents the changes and the verification evidence for review (SAF-15 to SAF-18).
+
+The kit covers software development only: project documentation, requirements, technical decisions, task planning, implementation, debugging, local testing, verification, code review and finalization. CI/CD, deployment, release management, package publishing and infrastructure stay with the developer. Agents document existing automation during an audit, but never create, change or run it (SAF-19).
+
 ## Contents
 
 ```text
 rules/        Universal engineering, safety, verification and documentation rules (IDs: ENG, SAF, VER, DOC)
-skills/       init-project, audit-project, plan-task, implement-task, verify-task (Agent Skills format)
+skills/       init-project, audit-project, plan-task, groom-task, implement-task, debug-task,
+              verify-task, code-review-task, finalize-task (Agent Skills format)
 templates/    Project document templates and the project's AGENTS.md / CLAUDE.md entry points
 profiles/     Technology profiles. First profile: laravel
 CHANGELOG.md  Kit version and changes
@@ -89,11 +94,15 @@ docs/
 
 | Ask your agent to | Skill |
 |---|---|
-| Plan a task, groom an existing one, or investigate a bug | `plan-task` (plan / groom / debug) |
+| Plan a new task | `plan-task` |
+| Re-check an existing task before or during work | `groom-task` |
 | Implement a ready task | `implement-task` |
-| Verify, review or finalize a change | `verify-task` (verify / review / finalize) |
+| Investigate a defect whose cause is unknown | `debug-task` |
+| Verify a change with evidence | `verify-task` |
+| Review a change, written by an agent or a developer | `code-review-task` |
+| Close a task and hand it off for human review | `finalize-task` |
 
-Each responsibility can be requested on its own, for example "review this diff" (ENG-10).
+Each skill can be used on its own, for example "review this diff" (ENG-10). A full task runs plan → groom (when needed) → implement → verify → code review → finalize, then the developer reviews and delivers it.
 
 ## Optional: native skill discovery
 

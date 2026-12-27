@@ -80,7 +80,7 @@ Before running tests, confirm all of the following from the files. If any is unc
   - Kit practice: don't edit a migration that has already run in a shared environment.
   - `migrate:fresh` drops all tables. `migrate:refresh`, `migrate:reset` and `db:wipe` also destroy data, so they need approval (SAF-05).
   - Running migrations in production needs `--force` and per-action authorization (SAF-06).
-  - For large tables or data-changing migrations, plan locking and the order relative to the rollout (VER-08).
+  - For large tables or data-changing migrations, note locking risks and the migration order in the delivery notes (VER-08).
 - **Transactions:**
   - Wrap related writes in `DB::transaction(...)`. Use the `attempts` argument to retry on deadlocks.
   - Jobs, events, notifications and listeners triggered inside a transaction can run before the commit, or after a rollback. Use the project's approach: the queue's `after_commit` option, `afterCommit()`, `ShouldDispatchAfterCommit`, `ShouldQueueAfterCommit` or `ShouldHandleEventsAfterCommit`.
@@ -106,11 +106,9 @@ Before running tests, confirm all of the following from the files. If any is unc
 ## 9. Checking real behavior (VER-07, VER-08)
 
 - **APIs:** use HTTP feature tests (requests plus response assertions) with fakes for external services. Use manual requests against a local server when the test sheet needs them.
-- **Deployment-related changes:**
-  - Configuration caching (`config:cache`, `optimize`) during deployment.
-  - The order of migrations relative to the rollout.
-  - Queue workers keep running old code until they are restarted.
-  - The health route (`/up`) shows the app is running, not that it's ready to serve requests (VER-08).
+- **Configuration and schema changes (VER-08):**
+  - The health route (`/up`) shows the app is running, not that it's ready to serve requests.
+  - For the delivery notes, the developer may need to know: whether the change depends on configuration caching (`config:cache`, `optimize`), the order of migrations, and that queue workers keep running old code until they are restarted. The developer handles delivery (SAF-19).
 
 ## 10. Common pitfalls
 

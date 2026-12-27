@@ -16,13 +16,13 @@ A task is done when it's verified with evidence, not when the code is written. T
 - **VER-05 Don't weaken tests.** Skipping, deleting or loosening a test to make it pass needs approval and must be disclosed (SAF-03).
 - **VER-06 Check every acceptance criterion.** For each one, record its ID (DOC-15) and how it was verified, or mark it not verified.
 - **VER-07 Check real behavior.** Passing builds and tests don't prove the feature works. When runtime behavior changes, exercise the real use cases in a suitable environment, for example actual requests to an API. Record them in a test sheet: prerequisites, steps, expected result, observed result.
-- **VER-08 Changes that affect deployment.** Also check:
-  - configuration and environment variables;
-  - the order of migrations relative to the rollout;
-  - build and runtime logs;
-  - readiness to serve, not just that the process is running.
+- **VER-08 Changes to configuration or the data schema.** Also check, locally or in a test environment:
+  - new or changed configuration and environment variables are documented, by name only (SAF-01);
+  - migrations run cleanly;
+  - build and runtime logs show no new errors;
+  - the application is ready to serve, not just running.
 
-  Production actions follow SAF-06.
+  Record what delivery depends on, such as new variables or the order of migrations, as delivery notes in the handoff (SAF-18). Don't plan or perform delivery (SAF-17, SAF-19).
 
 ## 3. Review
 
@@ -37,7 +37,7 @@ A task is done when it's verified with evidence, not when the code is written. T
 
 ## 5. Boundaries
 
-- **VER-14 Review and verification only report.** They never trigger commits, pushes, merges, deployments or any other action outside the approved task scope. Those need separate approval (SAF-05, SAF-06).
+- **VER-14 Review and verification only report.** They never stage, commit, push, merge, open pull requests or deploy (SAF-17). Any other action outside the approved task scope needs separate approval (SAF-05, SAF-06).
 
 ## 6. Done and finalization
 
@@ -51,5 +51,5 @@ A task is done when it's verified with evidence, not when the code is written. T
   - the affected docs are updated (DOC-09);
   - the evidence is recorded.
 
-  Incomplete, blocked or unverified work isn't done. When the project uses pull requests, give an accurate summary with the evidence, and wait for the required reviews and CI.
+  Incomplete, blocked or unverified work isn't done. Done ends with the handoff (SAF-18): you present the changes and evidence, and the developer commits, opens pull requests, merges, releases and deploys.
 - **VER-17 Agent checks don't replace human review.** Recommend human review for every change that needed approval under ENG-13.

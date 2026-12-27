@@ -49,10 +49,12 @@ This file overrides the active technology profile listed in `AGENTS.md` where th
 
 ## 7. Git workflow
 
+<!-- The developer does every Git and delivery step. Agents only inspect, and ask before creating or switching a branch (SAF-15–17). This section describes the team's workflow, so agents can suggest matching branch names and messages. -->
+
 - **Branches:** {{naming and base branch}}
 - **Commits:** {{message format}}
 - **Pull requests:** {{required reviewers and checks}}
-- **Merge policy:** {{who merges, and whether auto-merge is allowed (SAF-05)}}
+- **Merge policy:** {{who merges, and whether auto-merge is allowed. Never an agent (SAF-17).}}
 
 ## 8. UI and design system
 

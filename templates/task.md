@@ -4,7 +4,7 @@ Template: task file. Holds the plan, its evidence and its outcome. One file per 
 - Trivial changes may keep a short plan in the reply instead (ENG-10).
 - Optional plan.md: when several tasks are planned in advance, sections 1–3 can be written to T001/plan.md. Then replace sections 1–3 here with a link to it; don't copy them.
 - Refer to other documents by ID (DOC-15): P001, P001/AC-2, TDR-001, T002.
-- Each section is filled by the responsibility shown in brackets. Any responsibility can run on its own and update only its own sections.
+- Each section is filled by the responsibility shown in brackets. Each one is a skill: plan → plan-task, groom → groom-task, debug → debug-task, implement → implement-task, verify → verify-task, review → code-review-task, finalize → finalize-task. Any skill can run on its own and update only its own sections.
 - Sections marked Optional can be deleted when they don't apply.
 - Labels: [Observed: path], [Assumption], [Q-n].
 - Status values: Draft → Ready → In progress → In review → Done, or Blocked at any point.
@@ -130,11 +130,11 @@ Template: task file. Holds the plan, its evidence and its outcome. One file per 
 |---|---|---|---|---|---|
 | 1 | {{state, data, environment}} | {{steps}} | {{expected}} | {{observed}} | {{pass / fail}} |
 
-### Deployment checks
+### Configuration and schema checks
 
-<!-- Optional. Use when the change affects deployment (VER-08). -->
+<!-- Optional. Use when configuration or the data schema changed (VER-08). Local or test environment only. -->
 
-- {{configuration, migration order, logs, readiness: what was checked and the result}}
+- {{configuration, migrations, logs, readiness: what was checked and the result}}
 
 ### Not verified, and pre-existing failures
 
@@ -152,14 +152,16 @@ Template: task file. Holds the plan, its evidence and its outcome. One file per 
 
 ## 11. Finalization [finalize]
 
-<!-- Review and verification never trigger commits, merges or deployments (VER-14). Git and delivery steps need approval (SAF-05). -->
+<!-- The agent never stages, commits, pushes, opens pull requests, merges, releases or deploys, and never touches CI/CD or infrastructure (SAF-17, SAF-19). Finalization ends with the handoff for human review (SAF-18). -->
 
 - [ ] Acceptance criteria met, or remaining gaps accepted by: {{name}}
 - [ ] Required approvals given
 - [ ] Affected docs and index rows updated: {{list, or "none needed"}} (DOC-09, DOC-14)
 - [ ] Evidence recorded above
-- **Pull request:** {{link and summary, or "not used"}}
-- **Required reviews / CI:** {{status}}
+- [ ] Handoff presented: changed files, evidence, open items (SAF-18)
+- **Delivery notes for the developer:** {{e.g. new configuration variables, migration order, or "none" (VER-08)}}
+- **Git steps for the developer:** {{e.g. suggested branch name, commit message and pull request description, as text only}}
+- **Pull request:** {{link once the developer opens it, or "not used"}}
 - **Human review recommended:** {{yes, if any ENG-13 trigger applied (VER-17) / no}}
 
 ## 12. Lessons learned
